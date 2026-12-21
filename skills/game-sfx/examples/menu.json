@@ -1,0 +1,63 @@
+{
+  "schema": "sound-effects/1",
+  "title": "Glasspoint UI",
+  "variants": 2,
+  "style": {
+    "tilt_db": -1.0
+  },
+  "sounds": [
+    {
+      "id": "open",
+      "category": "ui",
+      "recipe": "ui.open",
+      "params": {
+        "base_hz": 440,
+        "length": 0.23,
+        "brightness": 0.34
+      }
+    },
+    {
+      "id": "hover",
+      "category": "ui",
+      "recipe": "ui.hover",
+      "params": {
+        "base_hz": 1320,
+        "length": 0.05,
+        "brightness": 0.21
+      }
+    },
+    {
+      "id": "select",
+      "category": "ui",
+      "recipe": "ui.select",
+      "params": {
+        "base_hz": 880,
+        "length": 0.09,
+        "brightness": 0.36
+      }
+    },
+    {
+      "id": "back",
+      "category": "ui",
+      "recipe": "ui.back",
+      "params": {
+        "base_hz": 660,
+        "interval": 7,
+        "brightness": 0.28
+      }
+    }
+  ],
+  "flows": [
+    {
+      "name": "Browse",
+      "sounds": [
+        "open",
+        "hover",
+        "hover",
+        "select",
+        "back"
+      ],
+      "gap": 0.18
+    }
+  ]
+}

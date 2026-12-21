@@ -1,0 +1,17 @@
+{
+  "fps": 60, "duration": 5.2, "target_lufs": -18, "ceiling_db": -2, "seed": 18,
+  "events": [
+    {"at":0.01,"synth":"pad","params":{"dur":4.9,"freqs":[146.83,220,293.66]},"gain_db":-33},
+    {"frame":8,"sound":"latch","gain_db":-5,"pan":-0.48},
+    {"frame":25,"sound":"latch","gain_db":-7,"pan":0.48},
+    {"at":0.55,"synth":"riser","params":{"dur":1.05,"f0":180,"f1":3500},"gain_db":-18},
+    {"frame":75,"synth":"whoosh","params":{"dur":0.43,"f0":530,"f1":3400,"peak":0.75},"gain_db":-15,"pan":-0.25},
+    {"frame":96,"synth":"impact","params":{"dur":1.65},"gain_db":-9},
+    {"frame":96,"sound":"seal","gain_db":0},
+    {"at":1.73,"sound":"shards","pan":0.42,"gain_db":-7},
+    {"at":2.25,"synth":"blip","params":{"freq":440},"gain_db":-22,"pan":-0.4},
+    {"at":2.47,"synth":"blip","params":{"freq":587.33},"gain_db":-22,"pan":0.4},
+    {"at":2.7,"synth":"chime","params":{"freqs":[587.33,880,1108.73],"dur":2.25,"tau":0.58},"gain_db":-21},
+    {"at":2.77,"sound":"shards","gain_db":-10,"pan":-0.36}
+  ]
+}

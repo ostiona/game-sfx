@@ -1,0 +1,38 @@
+{
+  "duration": 2,
+  "fps": 30,
+  "seed": 35,
+  "events": [
+    {
+      "frame": 2,
+      "sound": "select"
+    },
+    {
+      "frame": 3,
+      "sound": "open"
+    },
+    {
+      "frame": 10,
+      "synth": "pop",
+      "params": {
+        "f0": 330,
+        "f1": 660
+      },
+      "gain_db": -18
+    },
+    {
+      "frame": 18,
+      "sound": "hover",
+      "pan": -0.2
+    },
+    {
+      "frame": 24,
+      "sound": "hover",
+      "pan": 0.2
+    },
+    {
+      "frame": 36,
+      "sound": "select"
+    }
+  ]
+}

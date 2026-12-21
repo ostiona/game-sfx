@@ -1,0 +1,10 @@
+{
+  "schema": "sound-effects/1",
+  "title": "Skyforge",
+  "variants": 3,
+  "sounds": [
+    {"id":"latch","recipe":"impact.metal_hit","category":"impact","params":{},"notes":"The two locks release"},
+    {"id":"seal","recipe":"scifi.shield_hit","category":"scifi","params":{},"notes":"An energy seal breaks"},
+    {"id":"shards","recipe":"magic.sparkle","category":"magic","params":{},"notes":"Glass motes lift from the anvil"}
+  ]
+}

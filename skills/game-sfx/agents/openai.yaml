@@ -1,0 +1,6 @@
+interface:
+  display_name: "Game SFX"
+  short_description: "Build sound banks and frame-synced mixes for games"
+  default_prompt: "Use $game-sfx to design a sound bank and a timed demo mix for my game."
+policy:
+  allow_implicit_invocation: true
