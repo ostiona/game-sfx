@@ -1,0 +1,78 @@
+{
+  "fps": 60,
+  "duration": 5.4,
+  "target_lufs": -18,
+  "ceiling_db": -2,
+  "events": [
+    {
+      "frame": 49,
+      "sound": "focus",
+      "anchor": "end",
+      "gain_db": -7,
+      "pan": 0
+    },
+    {
+      "frame": 49,
+      "sound": "turn",
+      "anchor": "strike",
+      "gain_db": -2,
+      "pan": -0.35
+    },
+    {
+      "frame": 51,
+      "sound": "wake",
+      "anchor": "start",
+      "gain_db": -12,
+      "pan": -0.14
+    },
+    {
+      "frame": 90,
+      "sound": "turn",
+      "anchor": "strike",
+      "gain_db": -3,
+      "pan": 0.42
+    },
+    {
+      "frame": 117,
+      "sound": "draw",
+      "anchor": "strike",
+      "gain_db": -9,
+      "pan": 0.14
+    },
+    {
+      "frame": 154,
+      "sound": "focus",
+      "anchor": "end",
+      "gain_db": -9,
+      "pan": 0.05
+    },
+    {
+      "frame": 154,
+      "sound": "arc",
+      "anchor": "strike",
+      "gain_db": -1,
+      "pan": 0
+    },
+    {
+      "frame": 155,
+      "sound": "turn",
+      "anchor": "strike",
+      "gain_db": -5,
+      "pan": 0
+    },
+    {
+      "frame": 158,
+      "sound": "wake",
+      "anchor": "start",
+      "gain_db": -8,
+      "pan": 0
+    },
+    {
+      "frame": 172,
+      "sound": "spark",
+      "anchor": "start",
+      "gain_db": -16,
+      "pan": 0.28
+    }
+  ]
+}

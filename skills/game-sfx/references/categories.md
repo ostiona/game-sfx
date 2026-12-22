@@ -5,6 +5,10 @@ themselves (the figures, times, levels and defaults) are this skill's own design
 measurements of CC0 game sound libraries and judged by ear on the audition page: starting points, to be changed for
 the game. `python scripts/sfx.py recipes --name retro.coin` prints any recipe with its parameters, ranges and rules.
 
+## Action extension
+
+See [Action](action.md) for three more impact recipes, two foley recipes, two sci-fi recipes and one magic recipe. They use timing and contrast observed in supplied footage. The original sound designs below retain their defaults.
+
 ## Retro (`retro.*`): chip voices after the NES
 
 `jump`, `coin`, `powerup`, `shoot`, `hit`, `explosion`, `blip`, `extra_life`. They play on the `chip` source, which

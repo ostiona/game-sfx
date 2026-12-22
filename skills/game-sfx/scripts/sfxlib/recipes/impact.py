@@ -2,6 +2,8 @@
 the air. Material is carried mostly by how fast the modes decay (Klatzky, Pai and Krotkov 2000); a hit is built as a
 stack of layers (a transient, a body, a low layer, a tail), as sound designers describe it. The figures are this
 skill's own sound design, tuned during development against measurements of CC0 game sound libraries."""
+import math
+
 from . import register
 from .base import Param, Recipe
 from .parts import LAYER_RULE
@@ -51,7 +53,7 @@ def _punch(p):
     hz, length = p['base_hz'], p['length']
     body_len = 0.55 * length
     thump = {'source': {'type': 'osc', 'wave': 'sine'}, 'start': 0.0, 'length': length,
-             'pitch': [[0.0, 2.2 * hz, 'exp'], [0.06, hz]], 'env': [[0.0, 0.0], [0.018, 1.0, 'db'], [length, 0.0]],
+             'pitch': [[0.0, 2.2 * hz, 'exp'], [0.06, hz]], 'env': [[0.0, 0.0], [p.get('attack_ms', 18.0) / 1000, 1.0, 'db'], [length, 0.0]],
              'gain_db': 0.0}
     # the flesh: pink noise in the low mids (a narrow band of noise carries little power, hence the gain)
     body = {'source': {'type': 'noise', 'color': 'pink'}, 'start': 0.0, 'length': body_len,
@@ -69,8 +71,10 @@ register(Recipe(
     params=(_f1(95.0, 50.0, 200.0), Param('length', 0.45, 0.2, 0.9, 's', vary='pct', amount=8.0,
                                           help='time for the thump to die away'),
             Param('body_db', 0.0, -18.0, 6.0, 'dB', vary='db', amount=1.5, help='level of the low-mid flesh'),
-            Param('snap_db', -12.0, -30.0, 0.0, 'dB', vary='db', amount=1.5, help='level of the slap on top')),
-    build=_punch, rules=(LAYER_RULE, PUNCH_RULE)))
+            Param('snap_db', -12.0, -30.0, 0.0, 'dB', vary='db', amount=1.5, help='level of the slap on top'),
+            Param('attack_ms', 18.0, 2.0, 60.0, 'ms', help='rise to full body weight after the slap')),
+    build=_punch, rules=(LAYER_RULE, PUNCH_RULE,
+                         ('adjust the body rise separately from first contact', 'Action references 207, 208 • references/action.md'))))
 
 
 # ---- thud -----------------------------------------------------------------------------------------------------------
@@ -176,16 +180,26 @@ def _swing(p):
     length, top = p['length'], p['peak_hz']
     # the speed rises and falls once; the tone follows it, and the drag tone sits an octave above, ten times weaker
     points = [[length * i / 8, s] for i, s in enumerate((0.15, 0.4, 0.7, 0.92, 1.0, 0.85, 0.55, 0.25, 0.05))]
+    # Keep the original curve bit for bit at the default. Stretch each side independently.
+    peak = p.get('peak', 0.5)
+    if peak != 0.5:
+        points = [(2 * t * peak if t <= length / 2 else length - 2 * (length - t) * (1 - peak), s)
+                  for t, s in points]
     cutoff = [[t, max(150.0, top * s), 'exp'] for t, s in points]
     drag = [[t, max(300.0, 2 * top * s), 'exp'] for t, s in points]
     env = [[t, s * s] for t, s in points]
     env[0] = [0.0, 0.02]
     env[-1] = [length, 0.0]
-    return {'layers': [
+    layers = [
         {'source': {'type': 'noise', 'color': 'pink'}, 'start': 0.0, 'length': length, 'env': env,
          'filter': {'type': 'bandpass', 'cutoff': cutoff, 'q': p['tone']}},
         {'source': {'type': 'noise', 'color': 'pink'}, 'start': 0.0, 'length': length, 'env': env,
-         'filter': {'type': 'bandpass', 'cutoff': drag, 'q': p['tone']}, 'gain_db': -20.0}]}
+         'filter': {'type': 'bandpass', 'cutoff': drag, 'q': p['tone']}, 'gain_db': -20.0}]
+    if p.get('weight', 0):
+        layers.append({'source': {'type': 'noise', 'color': 'pink'}, 'start': 0.0, 'length': length,
+                       'env': env, 'filter': {'type': 'bandpass', 'cutoff': 108.0, 'q': 1.35},
+                       'gain_db': max(-120.0, 10.0 + 20.0 * math.log10(p['weight']))})
+    return {'layers': layers}
 
 
 register(Recipe(
@@ -193,7 +207,10 @@ register(Recipe(
     params=(Param('peak_hz', 900.0, 300.0, 3000.0, 'Hz', vary='cents', amount=60.0,
                   help='centre of the whoosh at the fastest point (thin, fast objects higher)'),
             Param('length', 0.35, 0.15, 0.8, 's', vary='pct', amount=8.0),
-            Param('tone', 2.5, 0.8, 8.0, '', help='how tonal the whoosh is (filter q)')),
+            Param('tone', 2.5, 0.8, 8.0, '', help='how tonal the whoosh is (filter q)'),
+            Param('peak', 0.5, 0.15, 0.9, help='speed crest as a fraction of the swing duration'),
+            Param('weight', 0.0, 0.0, 1.0, help='low gust under the moving band, 0 leaves it out')),
     build=_swing,
     rules=(("an object swung through air: the tone's frequency is proportional to the air speed (Strouhal), and the "
-            "drag tone sits at twice the frequency, its fluctuating force about a tenth of the lift's", SMR),)))
+            "drag tone sits at twice the frequency, its fluctuating force about a tenth of the lift's", SMR),
+           ('shape acceleration and a low gust independently', 'Action references 216, 234 • references/action.md'))))

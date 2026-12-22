@@ -1,0 +1,154 @@
+{
+  "schema": "sound-effects/1",
+  "title": "Action • Flash & Fracture",
+  "seed": 358,
+  "variants": 3,
+  "sounds": [
+    {
+      "id": "snap",
+      "category": "impact",
+      "recipe": "impact.swing",
+      "params": {
+        "length": 0.164,
+        "peak_hz": 560,
+        "tone": 1.1,
+        "peak": 0.38,
+        "weight": 0.87
+      },
+      "notes": "Short air for an empty swing or guard"
+    },
+    {
+      "id": "sweep",
+      "category": "impact",
+      "recipe": "impact.swing",
+      "params": {
+        "length": 0.32,
+        "peak_hz": 1280,
+        "tone": 1.55,
+        "peak": 0.74,
+        "weight": 0.29
+      },
+      "notes": "Accelerate into the contact"
+    },
+    {
+      "id": "guard",
+      "category": "impact",
+      "recipe": "impact.guard",
+      "params": {},
+      "notes": "Muffled stop, no debris"
+    },
+    {
+      "id": "jab",
+      "category": "impact",
+      "recipe": "impact.punch",
+      "params": {
+        "base_hz": 112,
+        "attack_ms": 9,
+        "length": 0.305,
+        "body_db": 0,
+        "snap_db": 0
+      },
+      "notes": "Dry quick follow-up"
+    },
+    {
+      "id": "arc",
+      "category": "impact",
+      "recipe": "impact.arc_hit",
+      "params": {
+        "edge_db": -8.3
+      },
+      "notes": "Flash and low body on one contact"
+    },
+    {
+      "id": "slam",
+      "category": "impact",
+      "recipe": "impact.ground_slam",
+      "params": {
+        "length": 1.37,
+        "floor_db": 2.5
+      },
+      "notes": "Long final floor impact"
+    },
+    {
+      "id": "stones",
+      "category": "foley",
+      "recipe": "foley.rubble",
+      "params": {
+        "pieces": 32,
+        "length": 1.6
+      },
+      "notes": "Scatter separately after the break",
+      "channels": 2
+    },
+    {
+      "id": "draw",
+      "category": "foley",
+      "recipe": "foley.metal_draw",
+      "params": {},
+      "notes": "Short mechanical release"
+    },
+    {
+      "id": "turn",
+      "category": "scifi",
+      "recipe": "scifi.phase_cut",
+      "params": {
+        "length": 0.425,
+        "glint_db": -15
+      },
+      "notes": "Bright direction change"
+    },
+    {
+      "id": "focus",
+      "category": "magic",
+      "recipe": "magic.focus",
+      "params": {},
+      "notes": "Intake ending exactly at the release"
+    },
+    {
+      "id": "wake",
+      "category": "scifi",
+      "recipe": "scifi.energy_wake",
+      "params": {},
+      "notes": "Independent darkening trail",
+      "channels": 2
+    },
+    {
+      "id": "spark",
+      "category": "magic",
+      "recipe": "magic.sparkle",
+      "params": {},
+      "notes": "Thin highlights after the turn"
+    }
+  ],
+  "flows": [
+    {
+      "name": "guard",
+      "sounds": [
+        "snap",
+        "guard",
+        "jab",
+        "guard"
+      ],
+      "gap": 0.08
+    },
+    {
+      "name": "break",
+      "sounds": [
+        "sweep",
+        "arc",
+        "slam",
+        "stones"
+      ],
+      "gap": 0.05
+    },
+    {
+      "name": "turn",
+      "sounds": [
+        "focus",
+        "turn",
+        "wake"
+      ],
+      "gap": 0.05
+    }
+  ]
+}

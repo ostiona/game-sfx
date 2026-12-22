@@ -1,8 +1,35 @@
 # Game SFX
 
-Design a sound once, play its variants in a game, then use the same sounds to score an animation. This Codex skill combines a bank of 43 editable sound recipes with 12 procedural generators on a frame-based timeline. It runs locally with Python and NumPy.
+Design a sound once, play its variants in a game, then use the same sounds to score an animation. This Codex skill combines a bank of 51 editable sound recipes with 11 procedural generators on a frame-based timeline. It runs locally with Python and NumPy.
 
 **По-русски** — попроси `$game-sfx` сделать звуки для игры, собрать сцену по кадрам или подготовить WAV для Roblox. [Примеры](#listen) можно послушать до установки. Для базовой генерации ключи API не нужны.
+
+## Action · звуки для динамичных сцен
+
+В банке Action 12 звуков по три варианта. Собирайте серии из отдельных взмахов и ударов, а затем добавляйте звон, обломки и затухающие следы. В сценах поле `anchor` привязывает к кадру начало звука, атаку, пик или конец выбранного варианта.
+
+> Используй $game-sfx и банк Action. Сделай два блока, три удара на кадрах 72, 98 и 126 при 60 fps и падение на кадре 170. Оставь место под обломки. Отдай JSON, WAV и отчёт о синхронизации.
+
+[Послушать 36 вариантов](demo/action/bank/audition.html) · [Как подбирать слои и параметры](skills/game-sfx/references/action.md) · [Банк](skills/game-sfx/examples/action.json) · [Готовый экспорт Roblox](demo/action/roblox/manifest.json)
+
+| Сцена | Звук | Монтаж |
+|---|---|---|
+| [Counter · 4,8 с](demo/action/counter/mix.wav) | Два блока, три дуги, металлический акцент, падение | [60 fps](skills/game-sfx/examples/counter.scene.json) |
+| [Fracture · 5,1 с](demo/action/fracture/mix.wav) | Короткие удары, смена направления и осыпь | [30 fps](skills/game-sfx/examples/fracture.scene.json) |
+| [Velocity · 5,4 с](demo/action/velocity/mix.wav) | Заряд, световые повороты и исчезающий след | [60 fps](skills/game-sfx/examples/velocity.scene.json) |
+
+Для рендера из корня репозитория нужны Python 3.10+ и NumPy.
+
+```sh
+S=skills/game-sfx
+python3 "$S/scripts/sfx.py" validate "$S/examples/action.json"
+python3 "$S/scripts/scene.py" "$S/examples/counter.scene.json" --project "$S/examples/action.json" --output out/counter
+python3 "$S/scripts/scene.py" "$S/examples/velocity.scene.json" --bank out/counter/bank --output out/velocity
+python3 "$S/scripts/sfx.py" export out/counter/bank --target roblox --output out/roblox
+python3 -m unittest discover -s tests -v
+```
+
+Для правки тайминга можно сразу использовать `--bank demo/action/bank`. Выбирайте новую выходную папку для каждого рендера. Изменения тембра в `action.json` вступают в силу при повторной сборке с `--project`. Все звуки в примерах синтезируются локально. Для прослушивания всей подборки скачайте репозиторий и откройте `demo/action/bank/audition.html` в браузере.
 
 ## Listen
 
@@ -41,6 +68,7 @@ Open `out/forge/bank/audition.html` to compare takes. Play `out/forge/mix.wav` t
 - [Bank guide](skills/game-sfx/references/bank.md) · Adapt a recipe or combine oscillators, modal resonances, noise and recordings. Generate multiple takes, loops and stylized voices.
 - [Scene guide](skills/game-sfx/references/motion.md) · Place one-shots and procedural motion cues by second or frame. Review any shortened tails in `cues.json`.
 - [Export guide](skills/game-sfx/references/export.md) · Prepare files for Roblox, Godot, Unity, Unreal or the web. Uploading assets is a separate step.
+- [Action recipes](skills/game-sfx/references/action.md) · Time the strike, peak or end of a source to a frame. [Action tests](tests/test_action.py) cover the examples, anchors and a Roblox export.
 - [Tests](tests/test_game_sfx.py) · Run `python -m unittest discover -s tests -v` to verify the integration offline.
 
 ## Dependencies and provenance

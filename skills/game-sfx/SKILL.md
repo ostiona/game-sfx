@@ -1,6 +1,6 @@
 ---
 name: game-sfx
-description: Design and render original game sound effects, UI feedback, stylized character sounds, loops and frame-synced audio for animation. Combine editable sound banks and motion cues, then deliver WAVs, previews and game-engine exports. Use for SFX requests in any language, including звуковые эффекты и озвучка анимации.
+description: Design and render original game sound effects, UI feedback, stylized character sounds, loops and frame-synced audio for animation. Combine editable sound banks and motion cues, then deliver WAVs, previews and game-engine exports. Use for SFX requests in any language, including звуковые эффекты, комбо, блоки, рывки и озвучка анимации по кадрам.
 ---
 
 # Game SFX
@@ -12,6 +12,12 @@ Work in the user's project. Set `S` to the absolute path of this SKILL.md's pare
 - For a gameplay event or UI set, design one bank. Start from [the bank workflow](references/bank.md), [the project format](references/project-format.md) and the closest JSON in `examples/`. A repeated hit benefits from several variants. A menu sounds cohesive when hover, select and back share a material and differ in pitch or rhythm.
 - For timed audio, use [the scene format](references/motion.md). Place hits on contact frames, start rises before them, and leave room for tails. A single JSON scene can combine a bank with procedural cues. For a scene using generators alone, omit both bank options.
 - For a game plus trailer, generate the project and scene together. Reuse the rendered bank when refining timing. Export game files from the bank so that the trailer and gameplay share the same sounds.
+
+## Action timing
+
+For combat, sports skills, speed trails or reference-driven sound, read [Action](references/action.md) and start with [the action bank](examples/action.json). Pair it with [Counter](examples/counter.scene.json), [Fracture](examples/fracture.scene.json) or [Velocity](examples/velocity.scene.json). Sketch wind-up, contact, follow-through and decay separately. Use `anchor` in the scene to line up a measured `strike`, a motion `peak` or the `end` of a rise. Default is `start`.
+
+For supplied footage, check access and both streams. Compare the audio attack with frames on each side of the action. Preserve timestamps for variable frame rate. Note mixed voice, music, edit cuts and unavailable sections. Report observed timing separately from proposed layers. Synthesize new material and keep reference recordings out of the bank unless the user requests permitted sample use.
 
 ## Render
 

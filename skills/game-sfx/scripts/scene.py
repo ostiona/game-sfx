@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from motion import dsp, synth
-from sfxlib import RATE, dynamics, loudness, project, record, render, wav
+from sfxlib import RATE, dynamics, loudness, measure, project, record, render, wav
 
 assert RATE == synth.SR
 TYPES = {
@@ -62,6 +62,21 @@ def generate(kind, params):
     return np.asarray(getattr(synth, kind)(**params), dtype=float)[:, None]
 
 
+def anchor_offset(x, anchor):
+    """Offset inside the actual take, before pan, scene gain and tail taper."""
+    if anchor == 'start':
+        return 0
+    if anchor == 'end':
+        return len(x)
+    if anchor not in ('strike', 'peak'):
+        raise ValueError('Use anchor start, strike, peak or end')
+    timing = measure.landing(x)
+    ms = timing['strike_ms']
+    if anchor == 'peak':
+        ms += timing['strike_rise_ms']
+    return round(ms * RATE / 1000)
+
+
 def compose(data, bank=None):
     fields(data, {'duration', 'fps', 'seed', 'target_lufs', 'ceiling_db', 'events'})
     duration = number(data['duration'], .1, 120)
@@ -77,7 +92,7 @@ def compose(data, bank=None):
     counts = {}
     for i, event in enumerate(data['events']):
         try:
-            fields(event, {'at', 'frame', 'sound', 'variant', 'synth', 'params', 'gain_db', 'pan'})
+            fields(event, {'at', 'frame', 'sound', 'variant', 'synth', 'params', 'gain_db', 'pan', 'anchor'})
             if ('frame' in event) == ('at' in event) or ('synth' in event) == ('sound' in event):
                 raise ValueError('Select one time (at or frame) and one source (sound or synth)')
             if 'frame' in event:
@@ -86,12 +101,13 @@ def compose(data, bank=None):
                 at = event['frame'] / fps
             else:
                 at = event['at']
-            pos = round(number(at, 0, duration) * RATE)
-            if pos >= len(mix):
+            target_pos = round(number(at, 0, duration) * RATE)
+            anchor = event.get('anchor', 'start')
+            if target_pos >= len(mix) and anchor != 'end':
                 raise ValueError('Cue starts after the last sample')
             pan = number(event.get('pan', 0), -1, 1)
             gain = 10 ** (number(event.get('gain_db', -6), -96, 12) / 20)
-            entry = {'index': i, 'sample': pos, 'seconds': pos / RATE}
+            entry = {'index': i}
             if 'sound' in event:
                 key = event['sound']
                 if 'params' in event or key not in sounds:
@@ -109,9 +125,15 @@ def compose(data, bank=None):
                 random.seed(seed + i)
                 x = generate(event['synth'], event.get('params', {}))
                 entry.update(synth=event['synth'])
-            n = min(len(mix) - pos, len(x))
-            if n == 0 or x.shape[1] not in (1, 2) or not np.isfinite(x).all():
+            if not len(x) or x.shape[1] not in (1, 2) or not np.isfinite(x).all():
                 raise ValueError('Expected nonempty mono or stereo audio')
+            pos = target_pos - anchor_offset(x, anchor)
+            if pos < 0:
+                raise ValueError(f'Anchor {anchor} needs {-pos} more samples before the cue')
+            entry.update(sample=pos, seconds=pos / RATE)
+            if 'anchor' in event:
+                entry.update(anchor=anchor, anchor_sample=target_pos)
+            n = min(len(mix) - pos, len(x))
             entry.update(truncated=n < len(x), frames=n)
             # Taper clipped tails and short generated notes without softening the hit.
             tail = min(n // 3, 24000 if event.get('synth') == 'pad' else (720 if n < len(x) else 192))

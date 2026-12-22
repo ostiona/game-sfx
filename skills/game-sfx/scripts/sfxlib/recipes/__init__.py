@@ -6,7 +6,7 @@ from .base import Param, Recipe, VARY_MODES  # noqa: F401
 
 REGISTRY = {}
 
-_MODULES = ('ui', 'retro', 'impact', 'scifi', 'magic', 'ambience')
+_MODULES = ('ui', 'retro', 'impact', 'scifi', 'magic', 'ambience', 'action')
 
 
 def register(recipe):

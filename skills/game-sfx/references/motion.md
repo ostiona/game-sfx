@@ -35,4 +35,30 @@ Set the following keys in `params`. Parentheses mark optional fields. Use second
 | scratch | dur | Pencil stroke |
 | pad | dur, freqs | Quiet stereo chord with a soft release |
 
-`freqs` takes 1–12 pitches. `tau` controls decay. Place UI details slightly off centre, keep low hits centred and try −30 dB for a pad. To time a bank sound by its peak, subtract its strike time from the contact time. Render the same bank again only if its sound design changes. Preserve `bank/resolved.json` and `bank/master/` together.
+`freqs` takes 1–12 pitches. `tau` controls decay. Place UI details slightly off centre, keep low hits centred and try −30 dB for a pad. Use the anchors below to place a bank take by its measured timing. Render the same bank again only if its sound design changes. Preserve `bank/resolved.json` and `bank/master/` together.
+
+## Align an event inside its source
+
+An optional `anchor` changes what the specified `at` or `frame` means. With no anchor the file starts at the requested position, just as before. Both bank and procedural sources support anchors.
+
+| Anchor | Position placed on the requested sample | Example |
+|---|---|---|
+| `start` | first source sample | dust and ambience |
+| `strike` | first complete 1 ms block within 12 dB of the strongest block | contact |
+| `peak` | start of the strongest complete 1 ms block | maximum air speed |
+| `end` | exclusive end of the rendered source | intake before a flash |
+
+Measurements use both channels of the selected take before pan, scene gain, tail taper or limiting. A source shorter than 1 ms uses its start for strike and peak. A peak in a noisy sweep can move between takes. Pick an explicit variant when that matters. A very loud late tail can make a strike detector miss a quiet initial tap. Use `start` or split the layers in that case.
+
+```json
+{
+  "duration": 2.5, "fps": 60,
+  "events": [
+    {"frame": 60, "sound": "focus", "anchor": "end", "gain_db": -8},
+    {"frame": 60, "sound": "arc", "anchor": "strike", "gain_db": -2},
+    {"frame": 64, "sound": "wake", "anchor": "start", "gain_db": -10}
+  ]
+}
+```
+
+Use [action.json](../examples/action.json). At 60 fps frame 60 is sample 48000. For an explicit anchor, `cues.json` logs `anchor_sample` at the requested position and `sample` at the actual file start. These can differ. A negative start raises an event error. Add lead time or shorten the source. Only `end` can target the exact end of a scene. For variable frame rate use the visual presentation timestamp in `at`. In gameplay use separate pre-trigger and contact events when the action may be cancelled.

@@ -1,0 +1,120 @@
+{
+  "rate": 48000,
+  "reduction_db": 0.0,
+  "bits": 24,
+  "frames": 259200,
+  "lufs": -17.99999995993677,
+  "true_peak_db": -4.12990190990283,
+  "events": [
+    {
+      "index": 0,
+      "sound": "focus",
+      "variant": 1,
+      "sample": 5875,
+      "seconds": 0.12239583333333333,
+      "anchor": "end",
+      "anchor_sample": 39200,
+      "truncated": false,
+      "frames": 33325
+    },
+    {
+      "index": 1,
+      "sound": "turn",
+      "variant": 1,
+      "sample": 38816,
+      "seconds": 0.8086666666666666,
+      "anchor": "strike",
+      "anchor_sample": 39200,
+      "truncated": false,
+      "frames": 19224
+    },
+    {
+      "index": 2,
+      "sound": "wake",
+      "variant": 1,
+      "sample": 40800,
+      "seconds": 0.85,
+      "anchor": "start",
+      "anchor_sample": 40800,
+      "truncated": false,
+      "frames": 78165
+    },
+    {
+      "index": 3,
+      "sound": "turn",
+      "variant": 2,
+      "sample": 71616,
+      "seconds": 1.492,
+      "anchor": "strike",
+      "anchor_sample": 72000,
+      "truncated": false,
+      "frames": 19172
+    },
+    {
+      "index": 4,
+      "sound": "draw",
+      "variant": 1,
+      "sample": 93552,
+      "seconds": 1.949,
+      "anchor": "strike",
+      "anchor_sample": 93600,
+      "truncated": false,
+      "frames": 33867
+    },
+    {
+      "index": 5,
+      "sound": "focus",
+      "variant": 2,
+      "sample": 90949,
+      "seconds": 1.8947708333333333,
+      "anchor": "end",
+      "anchor_sample": 123200,
+      "truncated": false,
+      "frames": 32251
+    },
+    {
+      "index": 6,
+      "sound": "arc",
+      "variant": 1,
+      "sample": 123152,
+      "seconds": 2.5656666666666665,
+      "anchor": "strike",
+      "anchor_sample": 123200,
+      "truncated": false,
+      "frames": 19438
+    },
+    {
+      "index": 7,
+      "sound": "turn",
+      "variant": 3,
+      "sample": 123712,
+      "seconds": 2.5773333333333333,
+      "anchor": "strike",
+      "anchor_sample": 124000,
+      "truncated": false,
+      "frames": 19455
+    },
+    {
+      "index": 8,
+      "sound": "wake",
+      "variant": 2,
+      "sample": 126400,
+      "seconds": 2.6333333333333333,
+      "anchor": "start",
+      "anchor_sample": 126400,
+      "truncated": false,
+      "frames": 78366
+    },
+    {
+      "index": 9,
+      "sound": "spark",
+      "variant": 1,
+      "sample": 137600,
+      "seconds": 2.8666666666666667,
+      "anchor": "start",
+      "anchor_sample": 137600,
+      "truncated": false,
+      "frames": 43350
+    }
+  ]
+}

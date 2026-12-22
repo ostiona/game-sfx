@@ -10,7 +10,7 @@ of the work.
 **Design comes first.** [sound-design.md](sound-design.md) is how to go from a brief to a palette (the
 game's materials, style, shared space and balance) and from the palette to sounds: a sound as a stack of transient,
 body, low layer and tail; material, size and force; meaning and motion; recorded layers; variants; and reading the
-measurements while you design. The recipes (`ui`, `retro`, `scifi`, `magic`, `impact`, `ambience`) are starting
+measurements while you design. The recipes (`ui`, `retro`, `scifi`, `magic`, `impact`, `foley`, `ambience`) are starting
 points, this skill's own designs with their rules sourced: adapt their parameters, expand them into layers, or write
 layers when nothing fits.
 
@@ -18,6 +18,8 @@ What it does: designed sounds as layers and recipes, several variants of each, s
 game, one loudness for the set under a true-peak ceiling (a limiter may take up to 6 dB off the highest peaks of the
 peakiest sounds: `level.limit_db` sets how much, `level.target_lufs` holds the set at a level you choose), 48 kHz 24-bit WAV masters, each sound's traits measured for you to read, an audition page, and
 exports for Godot, Unity, Unreal, Roblox and the web.
+
+For fast actions and a shared game / scene palette see [Action](action.md) and [the example bank](../examples/action.json).
 
 ## Workflow
 

@@ -77,7 +77,7 @@ def build_parser():
 
     rec = sub.add_parser('recipes', help='list recipes', description='List the recipes with their parameters, '
                          'ranges and how each varies between variants.')
-    rec.add_argument('--category', help='only this category (ui, retro, scifi, magic, impact, ambience)')
+    rec.add_argument('--category', help='only this category (ui, retro, scifi, magic, impact, foley, ambience)')
     rec.add_argument('--name', help='one recipe in full, with the rules it encodes and their sources')
     rec.add_argument('--layers', action='store_true', help="with --name: the recipe's layers and chain at its defaults, as JSON")
     rec.add_argument('--json', action='store_true', help='print JSON')
